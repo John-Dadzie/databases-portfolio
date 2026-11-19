@@ -4,82 +4,97 @@ Author: John Dadzie
 
 ## Bench 1 — JSON metadata
 
-### Run details
-
-Record the SQLite version and complete output produced by:
+Command:
 
 ```powershell
 uv run python Module06b\json_bench.py
 ```
 
-### Observations
+The run used SQLite 3.53.1. Valid JSON rows were inserted, `json_extract`,
+`->>`, and `json_each` returned the expected values, and invalid JSON was
+rejected by `CHECK (json_valid(meta))`.
 
-- Valid JSON rows were inserted.
-- Invalid JSON was rejected by `CHECK (json_valid(meta))`.
-- `json_extract`, `->>`, and `json_each` returned the expected values.
-- The `json_extract` expression index should support exact `json_extract`
-  predicates.
-- `meta ->> '$.vendor'` is a different expression from the indexed
-  `json_extract(meta, '$.vendor')`; use a matching index if `->>` is used.
-
-Output from the measured run:
+The matching expression index was used:
 
 ```text
-SQLite version: 3.53.1
 json_extract expression plan:
 SEARCH device USING INDEX ix_device_vendor (<expr>=?)
+```
+
+The equivalent-looking arrow expression initially scanned the table:
+
+```text
 same ->> expression before matching index plan:
 SCAN device
-same ->> expression after matching index:
+```
+
+After adding an index on the exact arrow expression, SQLite used it:
+
+```text
+same arrow query after matching index:
 SEARCH device USING INDEX ix_device_vendor_arrow (<expr>=?)
 ```
 
-**Conclusion:** Flexible JSON does not mean unstructured or uncontrolled data.
-JSON validation and a correctly matched expression index still form part of a
-documented schema.
+**Conclusion:** JSON is flexible, but it is still governed by a contract.
+Validation protects the stored shape and an expression index only helps when
+the query uses the matching expression.
 
-## Bench 2 — key-value state
+## Bench 2 — key-value session state
 
-### Measured results
-
-Run `kv_compare.py` and enter all measured values:
+The measured run processed 50,000 entries:
 
 ```text
-shelve set=91.774s
-shelve get=0.882s
-sqlite set=0.186s
-sqlite get=4.628s
-SQLite city:2 count=12500
+shelve set=96.302s get=0.546s
+sqlite set=0.138s get=3.912s
+SQLite cross-session query: 12500
 ```
 
-### Interpretation
+SQLite won bulk writes in this run, while Shelve won the repeated point-read
+loop. SQLite also answered a cross-session filter with SQL, without loading
+every key into application code. The timings depend on this machine, runtime,
+storage and Shelve backend; they are not universal performance claims.
 
-- Which engine won writes?
-- Which engine won point reads?
-- What capability does SQLite provide that Shelve does not?
-- Which engine fits the dashboard's known access pattern?
-
-Do not generalize the four timings beyond this runtime and machine.
+For the dashboard workload, SQLite is the stronger choice when sessions must
+be filtered or aggregated. Shelve remains reasonable for a deliberately simple
+get/set-only store.
 
 ## Bench 3 — PostgreSQL server
 
-After the supervised pgweb exercise, replace these prompts with observations
-from the live session:
+The HSBI pgweb connection to the `pod17` database succeeded. The `machine`
+table could be queried through the browser interface, and the PostgreSQL
+`INSERT ... ON CONFLICT ... DO UPDATE` statement ran successfully.
 
-1. First working SQL or successful connection:
-2. What did the second writer do while the first transaction remained open?
-3. What happened after the first transaction committed?
-4. Which network, client, credential, or server detail became visible?
+The recorded result showed two rows:
 
-Record connection requirements and operational concerns, but never passwords,
-tokens, screenshots of credentials, or private host details.
+```text
+machine_id=2, site=bielefeld, parts_produced=0
+machine_id=1, parts_produced=3
+```
 
-**Failure observation:** state only failures that were actually tested.
+A follow-up query for `machine_id = 1` returned `parts_produced = 3`.
+This confirms that the hosted server accepted SQL and returned updated table
+data through pgweb. The screenshots do not document a two-tab conflicting
+update, so no claim is made about whether a second writer waited or what
+happened after a commit. Run that part separately if it is required.
+
+Visible operational details: access used a browser-based pgweb client,
+through the HSBI host, against the assigned `pod17` database. Credentials are
+not recorded.
+
+Never record passwords, tokens, credential screenshots, or private host details.
+Do not describe a server failure unless it was actually tested.
 
 ## Bench 4 — defence
 
-- Unmeasured assumption challenged:
-- Neighbouring-pod challenge:
-- My response:
-- Changed decision and reason:
-- If only one engine were allowed:
+### Evidence review
+
+The strongest challenge to the dashboard decision is that Shelve won the
+repeated point-read loop. My response is that the dashboard workload also
+needs filtering across sessions: SQLite completed the bulk write faster and
+returned the cross-session count of 12,500 with SQL. Therefore the choice is
+SQLite for the measured mixed workload, not because it wins every individual
+operation.
+
+The decision record did not change after this written review. A live
+neighbouring-pod defence was not captured in the supplied evidence, so this is
+labelled as a self-review rather than claimed as a peer discussion.

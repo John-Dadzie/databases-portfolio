@@ -1,27 +1,28 @@
-# Module 6b — Concepts
+# Module 6b — Concepts to defend
 
 ## ACID
 
-- **Atomicity:** a transaction completes entirely or leaves no partial update.
-- **Consistency:** committed changes respect declared database constraints.
-- **Isolation:** concurrent transactions do not expose invalid intermediate states.
-- **Durability:** accepted commits survive the failures the storage system covers.
+- **Atomicity:** a transaction completes fully or leaves no partial update.
+- **Consistency:** committed data continues to satisfy the declared constraints.
+- **Isolation:** concurrent work does not expose an invalid intermediate state.
+- **Durability:** an accepted commit survives the failures covered by the storage system.
 
-SQLite is suitable for the course's local transactional workload because a
-single database file provides ACID transactions and point-in-time control.
+SQLite fits the local transactional workload because one database file provides
+transactional guarantees without a network hop.
 
 ## BASE
 
-BASE describes distributed systems that allow temporary disagreement:
-Basically Available, Soft state, and Eventual consistency. A Parquet copy in
-Module 6a is an example of derived, potentially stale data that is reconciled
-by a scheduled refresh.
+BASE is a design approach for distributed systems that permits temporary
+disagreement: Basically Available, Soft state and Eventual consistency. The
+Parquet report from Module 6a is a derived copy that can be stale until a
+validated refresh runs; SQLite remains authoritative.
 
 ## CAP
 
-Under a network partition, a distributed system trades consistency and
-availability. This is a partition-scenario statement, not an assertion that
-every standalone SQLite file must choose either C or A.
+During a network partition, a distributed system cannot guarantee both
+linearizable Consistency and Availability for every request. CAP describes
+that distributed trade-off; it does not require a standalone SQLite file to
+choose between C and A.
 
 ## What the benches demonstrate
 
@@ -29,5 +30,5 @@ every standalone SQLite file must choose either C or A.
 - An expression index applies only to the exact expression used by the query.
 - Shelve is a simple key-value store, whereas SQLite adds SQL filtering and
   aggregation.
-- PostgreSQL adds shared access and server-side concurrency, along with network
-  and infrastructure dependencies.
+- PostgreSQL adds shared access, roles and server-side concurrency, while also
+  adding network and infrastructure dependencies.

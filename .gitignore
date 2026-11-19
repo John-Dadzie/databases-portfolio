@@ -20,3 +20,9 @@ telemetry.csv
 
 # Module 6a generated export
 Module06a/*.csv
+
+# Module 6b generated local state
+Module06b/*.db
+Module06b/*.db-*
+Module06b/sessions
+Module06b/sessions.*

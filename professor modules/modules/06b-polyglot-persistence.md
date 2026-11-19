@@ -103,7 +103,7 @@ print(con.execute(
     "WHERE meta ->> 'vendor' = 'Fanuc'").fetchall())
 ```
 
-The first plan says `SEARCH device USING INDEX ix_device_vendor`; the second says `SCAN device`. **Same question, same result, different expression — and the index is ignored.** That is the single most common LLM mistake with JSON columns, and now you can see it.
+The first plan says `SEARCH device USING INDEX ix_device_vendor`; the second says `SCAN device`. `json_extract(meta, '$.vendor')` is the expression that was used to create `ix_device_vendor`. SQLite does not recognize `meta ->> 'vendor'` as the same expression, even though both forms can return the same value. **Same question, same result, different expression — and the index is ignored.** To use the shorthand in a predicate, create the matching expression index (for example, `CREATE INDEX ix_device_vendor_arrow ON device(meta ->> 'vendor')`), or use `json_extract` consistently.
 
 > **Module 4 callback.** `CHECK (json_valid(meta))` is exactly the constraint idea from Module 4, applied to a column whose shape you do not know yet. If Module 4 felt rushed — and it did for many of you — this is the cheapest way back in: a constraint is a promise the database keeps for you, and here it promises "this column is JSON". The project needs one constraint and one trigger or generated column; this is a legitimate candidate.
 

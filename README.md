@@ -21,11 +21,12 @@ In my team for the final project, I also had the following members:
 5. Moses Katende Mulumba - [portfolio link](https://github.com/katende-m/Portifolio-Database)
 6. Natnael Fesseha- [portfolio link](https://github.com/nfesseha/Database-Portflio-Fesseha)
 
-Our team final project repository is [not here yet](https://github.com/somewhere/final-iot-project)
+The team final-project repository link will be added when it is available.
 
 My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
 
-Syllabus for this Portfolio [here](full-classes/hsbi-databases-10d/syllabus.md)
+The [course syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
+is maintained in the official course workbook.
 
 
 
@@ -47,20 +48,21 @@ Syllabus for this Portfolio [here](full-classes/hsbi-databases-10d/syllabus.md)
 
 ## Current progress
 
-- Created and cloned this portfolio repository.
-- Completed local telemetry exercises and an initial AI-generated SQL check.
-- Still need to transfer that work into this portfolio and check the remaining Module 1 tasks.
-- SQL Island has not been started.
-
-The module folders currently contain template material that will be
-updated to match the Databases course.
+- Portfolio evidence is organized for Modules 1–6b; each module README links
+  to its exercises, results, and reflection where applicable.
+- The instructor collaborator setting has been confirmed by the author.
+- Module 6b still needs the two-writer PostgreSQL observation and the live
+  peer-defence evidence. The portfolio records these as outstanding rather
+  than claiming they happened.
+- Final-project studio and final-project deliverables are not included yet.
 
 ## Collaboration
 
-Pod members and links to their portfolios will be added here.
-Contributions and sources will be acknowledged in each module.
+Pod-member links and collaboration notes are recorded in
+[Module 1](Module01/README.md#collaboration-and-ai-use). Contributions and
+sources are acknowledged in the relevant module evidence.
 
 ## Reflections
 
-My reflections will describe what I learned, what I found difficult,
-and how I verified AI-assisted work.
+My reflections describe what I learned, what I found difficult, and how I
+verified AI-assisted work. See the [reflections index](Reflections/README.md).

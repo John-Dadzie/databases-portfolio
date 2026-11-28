@@ -34,5 +34,7 @@ analytical advantage of DuckDB over the Parquet copy would be lost.
 - [x] Four key-value timings and the SQLite-only query recorded.
 - [x] Module 4 ingest and Module 6a analytical evidence linked to the decisions.
 - [x] Successful PostgreSQL connection and query recorded.
-- [x] Limitation of the missing two-tab second-writer observation recorded.
-- [x] Evidence-based self-review recorded; live peer discussion remains unclaimed.
+- [ ] Run and record the two-tab second-writer transaction test.
+- [ ] Record the three server observations, including an observed server-stop failure.
+- [ ] Complete and record a live peer defence, including whether the decision changed.
+- [x] Written evidence-based self-review recorded; it is not a substitute for the live peer defence.

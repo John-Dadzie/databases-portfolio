@@ -16,6 +16,8 @@
 
 ## Sources
 
+- [Database Design, 2nd edition, Chapter 11: Functional Dependencies](https://opentextbc.ca/dbdesign01/chapter/chapter-11-functional-dependencies/)
+- [Database Design, 2nd edition, Chapter 12: Normalization](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/)
 - SQLite `EXPLAIN QUERY PLAN`: https://www.sqlite.org/eqp.html
 - SQLite `dbstat` virtual table: https://www.sqlite.org/dbstat.html
-- Module 5 instructions: `professor modules/modules/05-normalization-vs-denormalization.md`
+- [Module 5 course brief](../professor%20modules/modules/05-normalization-vs-denormalization.md)

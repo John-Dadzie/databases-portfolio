@@ -92,8 +92,8 @@ and a discussion of the 18:00 boundary.
 - [x] Create the GitHub portfolio repository.
 - [x] Clone the repository locally.
 - [x] Finish personalizing the portfolio.
-- [ ] Add pod members and links to their portfolios.
-- [ ] Add the instructor as a collaborator (this is managed in GitHub Settings).
+- [x] Add pod members and links to their portfolios (listed below).
+- [x] Add the instructor as a collaborator (confirmed in GitHub Settings by the repository owner).
 - [x] Add and verify .gitignore.
 - [x] Commit and push the initial portfolio changes.
 - [x] Set up and verify the uv project environment.
@@ -146,6 +146,17 @@ Pod portfolio links:
 - [Michael Konadu Ampadu](https://github.com/MichaelKonsduAmpadu/michael-sql.portfolio)
 - [Stephanie Crewe](https://github.com/stephaniecrewe8-code/Database_Portfolio-S.Crewe)
 - [Natnael Fesseha](https://github.com/nfesseha/Database-Portflio-Fesseha)
+
+## References
+
+- [SQLite: Appropriate Uses](https://www.sqlite.org/whentouse.html) — choosing
+  between an embedded database and a client/server database.
+- [Python `sqlite3` documentation](https://docs.python.org/3/library/sqlite3.html)
+  — connecting to SQLite and using bound parameters from Python.
+- [SQLite `EXPLAIN QUERY PLAN`](https://www.sqlite.org/eqp.html) — interpreting
+  the recorded query plan.
+- [SQL Island](https://sql-island.informatik.uni-kl.de/) — interactive SQL
+  practice.
 
 ## Reflection
 

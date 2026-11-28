@@ -6,7 +6,7 @@ Author: John Dadzie
 
 | Reference | What it clarified |
 |---|---|
-| [Module 2 brief](../professors%20modules/modules/02-data-contracts-and-legacy-schemas.md) | An audit must separate what the legacy rows contain from what the repaired design should enforce. |
+| [Module 2 brief](../professor%20modules/modules/02-data-contracts-and-legacy-schemas.md) | An audit must separate what the legacy rows contain from what the repaired design should enforce. |
 | [SQLite CREATE TABLE documentation](https://www.sqlite.org/lang_createtable.html) | A primary key, `UNIQUE`, `NOT NULL`, and foreign keys are different guarantees; naming a column does not enforce any of them. |
 | [Mermaid ER diagram syntax](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) | Crow's-foot symbols make optionality and cardinality explicit in a compact, reviewable diagram. |
 | [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) | Application-boundary validation converts incoming values into typed fields or reports a readable validation error. |
@@ -16,7 +16,7 @@ Author: John Dadzie
 
 | Question | Finding and source |
 |---|---|
-| Why is `parts_used = 'P-1001,P-1002'` a problem? | It stores several values in one field, so the relationship cannot be joined or constrained as rows. This violates first normal form. Source: [SQLite query language](https://www.sqlite.org/lang.html). |
+| Why is `parts_used = 'P-1001,P-1002'` a problem? | It stores several values in one field, so the relationship cannot be joined or constrained as rows. This violates first normal form. Source: [Database Design, 2nd edition, Chapter 12: Normalization](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/). |
 | What does a junction table solve? | `job_part(job_id, part_no)` represents each work-order/part pair once and uses a composite primary key to prevent duplicates. Source: [SQLAlchemy constraints](https://docs.sqlalchemy.org/en/20/core/constraints.html). |
 | Is a technician an entity? | The old schema stores only a name, so it is currently an attribute. It becomes a separate entity when it has its own identity and attributes such as contact details or employment status. Source: [Mermaid ER diagrams](https://mermaid.js.org/syntax/entityRelationshipDiagram.html). |
 

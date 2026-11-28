@@ -32,3 +32,16 @@ choose between C and A.
   aggregation.
 - PostgreSQL adds shared access, roles and server-side concurrency, while also
   adding network and infrastructure dependencies.
+
+## References
+
+- [SQLite JSON functions](https://www.sqlite.org/json1.html) — JSON extraction,
+  table-valued functions, and JSON validity.
+- [SQLite indexes on expressions](https://www.sqlite.org/expridx.html) — the
+  expression-matching behavior tested in the JSON benchmark.
+- [Python `shelve`](https://docs.python.org/3/library/shelve.html) — the
+  key-value interface used in the comparison.
+- [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+  — server-side transaction behavior and concurrent sessions.
+- Martin Kleppmann, [*Designing Data-Intensive Applications*](https://dataintensive.net/)
+  — distributed-system trade-offs, consistency, and the CAP discussion.

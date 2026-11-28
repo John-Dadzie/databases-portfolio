@@ -84,6 +84,25 @@ not recorded.
 Never record passwords, tokens, credential screenshots, or private host details.
 Do not describe a server failure unless it was actually tested.
 
+### Server test still to complete
+
+The required two-writer transaction test and server-stop observation have not
+been run or recorded in this portfolio. After the test, record only the
+observed behavior:
+
+- Second writer's result while the first transaction is open:
+- Final row after the first transaction commits:
+- What became unavailable when the instructor stopped the server:
+- One server operation that was easier than with an embedded database:
+- One server-specific complication observed:
+
+The author reports that the pgweb portal was closed before the two-writer test
+could be completed. A wait was also reported during server use, but the
+operation and cause were not recorded, so it is not treated as concurrency
+evidence.
+
+Do not include connection credentials or infer results from documentation.
+
 ## Bench 4 — defence
 
 ### Evidence review
@@ -97,4 +116,5 @@ operation.
 
 The decision record did not change after this written review. A live
 neighbouring-pod defence was not captured in the supplied evidence, so this is
-labelled as a self-review rather than claimed as a peer discussion.
+labelled as a self-review rather than claimed as a peer discussion. The
+required live defence and any resulting decision change remain outstanding.

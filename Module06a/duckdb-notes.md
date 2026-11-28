@@ -46,3 +46,16 @@ The script compares SQLite and Parquet row counts and checksums, returns status 
 - Row count plus a sum is stronger than file size alone: two files can have equal size while containing different values.
 - A stale Parquet copy can produce an incorrect report, so refresh must be scheduled and checked with row count and sum.
 - DuckDB is not a replacement for the operational SQLite database; it is the analytical copy.
+
+## References
+
+- [DuckDB documentation](https://duckdb.org/docs/stable/) — analytical engine
+  behavior and SQL support.
+- [DuckDB Parquet overview](https://duckdb.org/docs/stable/data/parquet/overview)
+  — reading and writing Parquet files.
+- [DuckDB `EXPLAIN ANALYZE`](https://duckdb.org/docs/stable/guides/meta/explain_analyze)
+  — profiling the executed query plan.
+- [Apache Parquet documentation](https://parquet.apache.org/docs/) — columnar
+  file format concepts.
+- [SQLite `EXPLAIN QUERY PLAN`](https://www.sqlite.org/eqp.html) — interpreting
+  the SQLite comparison plan.

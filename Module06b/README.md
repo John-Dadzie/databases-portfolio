@@ -39,3 +39,12 @@ connection details, and run [server-bench.sql](server-bench.sql) in pgweb.
 Never place Basic Auth credentials or database passwords in the repository.
 Complete the three server observations and the second-writer transaction test
 before filling in the engine decision.
+
+## Outstanding evidence
+
+The current notes document a successful connection and query, but do not claim
+the second-writer test, an observed server-stop failure, or a live peer defence.
+The author reported that the portal was closed before the two-writer test could
+be completed. Record those outcomes in [engine-notes.md](engine-notes.md) after
+they have actually been observed; do not add credentials or infer outcomes
+from the SQL.

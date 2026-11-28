@@ -10,9 +10,15 @@ Command:
 uv run python Module06b\json_bench.py
 ```
 
-The run used SQLite 3.53.1. Valid JSON rows were inserted, `json_extract`,
-`->>`, and `json_each` returned the expected values, and invalid JSON was
-rejected by `CHECK (json_valid(meta))`.
+The local rerun used SQLite 3.53.1. `json_extract`, `->>`, and `json_each`
+returned the expected values, and invalid JSON was rejected by
+`CHECK (json_valid(meta))`.
+
+```text
+invalid JSON rejected: CHECK constraint failed: json_valid(meta)
+json_extract expression result: [('cnc-02',)]
+same ->> expression before matching index result: [('cnc-02',)]
+```
 
 The matching expression index was used:
 
@@ -44,15 +50,16 @@ the query uses the matching expression.
 The measured run processed 50,000 entries:
 
 ```text
-shelve set=96.302s get=0.546s
-sqlite set=0.138s get=3.912s
+shelve set=161.027s get=0.559s
+sqlite set=0.158s get=4.163s
 SQLite cross-session query: 12500
 ```
 
 SQLite won bulk writes in this run, while Shelve won the repeated point-read
 loop. SQLite also answered a cross-session filter with SQL, without loading
-every key into application code. The timings depend on this machine, runtime,
-storage and Shelve backend; they are not universal performance claims.
+every key into application code. These are fresh results from this machine;
+timings depend on the runtime, storage and Shelve backend and are not universal
+performance claims.
 
 For the dashboard workload, SQLite is the stronger choice when sessions must
 be filtered or aggregated. Shelve remains reasonable for a deliberately simple
@@ -60,9 +67,10 @@ get/set-only store.
 
 ## Bench 3 — PostgreSQL server
 
-The HSBI pgweb connection to the `pod17` database succeeded. The `machine`
-table could be queried through the browser interface, and the PostgreSQL
-`INSERT ... ON CONFLICT ... DO UPDATE` statement ran successfully.
+Earlier written notes report that the HSBI pgweb connection to the `pod17`
+database succeeded. The `machine` table was queried through the browser
+interface, and the PostgreSQL `INSERT ... ON CONFLICT ... DO UPDATE`
+statement reportedly ran successfully.
 
 The recorded result showed two rows:
 
@@ -71,11 +79,10 @@ machine_id=2, site=bielefeld, parts_produced=0
 machine_id=1, parts_produced=3
 ```
 
-A follow-up query for `machine_id = 1` returned `parts_produced = 3`.
-This confirms that the hosted server accepted SQL and returned updated table
-data through pgweb. The screenshots do not document a two-tab conflicting
-update, so no claim is made about whether a second writer waited or what
-happened after a commit. Run that part separately if it is required.
+A follow-up query for `machine_id = 1` reportedly returned `parts_produced = 3`.
+No screenshot is committed with this module, and the written record contains
+no two-tab conflicting-update result. The second-writer behavior therefore
+remains unverified.
 
 Visible operational details: access used a browser-based pgweb client,
 through the HSBI host, against the assigned `pod17` database. Credentials are
@@ -107,11 +114,10 @@ Do not include connection credentials or infer results from documentation.
 
 ### Evidence review
 
-The strongest challenge to the dashboard decision is that Shelve won the
-repeated point-read loop. My response is that the dashboard workload also
-needs filtering across sessions: SQLite completed the bulk write faster and
-returned the cross-session count of 12,500 with SQL. Therefore the choice is
-SQLite for the measured mixed workload, not because it wins every individual
+The self-review question is whether Shelve's faster repeated point-read loop
+should decide the dashboard design. SQLite completed the bulk write faster and
+returned the cross-session count of 12,500 with SQL. That supports SQLite for
+the measured mixed workload, but not a claim that it wins every individual
 operation.
 
 The decision record did not change after this written review. A live

@@ -42,8 +42,9 @@ before filling in the engine decision.
 
 ## Outstanding evidence
 
-The current notes document a successful connection and query, but do not claim
-the second-writer test, an observed server-stop failure, or a live peer defence.
+Earlier written notes report a successful connection and query, but the
+second-writer test, an observed server-stop failure, and a live peer defence
+are not evidenced here.
 The author reported that the portal was closed before the two-writer test could
 be completed. Record those outcomes in [engine-notes.md](engine-notes.md) after
 they have actually been observed; do not add credentials or infer outcomes

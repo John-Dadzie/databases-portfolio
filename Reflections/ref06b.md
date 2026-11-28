@@ -19,27 +19,31 @@ The timings changed noticeably between runs, especially for Shelve and the
 repeated SQLite point reads. That made it important to report the exact run
 and avoid turning one machine's numbers into a universal claim.
 
-## Peer/pod discussion
+In my latest 50,000-entry run, Shelve took 161.027 s to set and 0.559 s to get;
+SQLite took 0.158 s to set and 4.163 s to get. SQLite also returned a
+cross-session count of 12,500.
 
-The evidence-based self-review challenged the SQLite session decision because
-Shelve was faster for repeated point reads. I kept SQLite because the measured
-workload also included much faster bulk writes and a cross-session SQL count of
-12,500. No decision-record row changed. A live peer discussion was not
-provided, so this paragraph does not claim one occurred.
+## Self-review (no live peer discussion)
+
+Shelve was faster for repeated point reads, while SQLite was faster for bulk
+writes and supported cross-session SQL filtering. I would choose SQLite for
+that mixed workload, not because it wins every operation. No live peer
+discussion was held, so this is my own review rather than peer feedback.
 
 ## How did you verify AI suggestions?
 
-I ran both Module 6b scripts, checked the SQLite version and JSON results,
-read both `EXPLAIN QUERY PLAN` outputs, confirmed invalid JSON was rejected,
-and recorded the four measured key-value timings. I also verified the supplied
-pgweb screenshots against the visible SQL results: the connection was to
-`pod17`, the machine query returned two rows, and machine 1 showed
-`parts_produced = 3`. I compared the choices with the measured Module 6a
-plans and timings instead of accepting a generic "use the fastest database"
-recommendation.
+I reran both Module 6b scripts, checked the SQLite version and JSON results,
+read the `EXPLAIN QUERY PLAN` outputs, confirmed invalid JSON was rejected,
+and recorded the four key-value timings. Earlier notes report a successful
+pgweb query, but I do not have committed screenshot evidence for it. The
+two-writer test could not be completed because the portal was closed; I have
+not inferred its outcome. I compared the local engine choices with the
+measured Module 6a plans and timings instead of accepting a generic "use the
+fastest database" recommendation.
 
 ## Help and extra work
 
 No external help or additional peer feedback was recorded for this module.
 The extra verification consisted of rerunning both local benchmarks and
-checking the supplied pgweb screenshots against the documented SQL results.
+reviewing the previously recorded pgweb query notes. The server transaction
+test and live peer defence remain to be completed.

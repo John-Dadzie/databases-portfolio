@@ -1,68 +1,52 @@
-# John Dadzie — HSBI Databases Portfolio
+# HSBI Databases Portfolio
 
-Author: John Dadzie
+**Author:** John Dadzie
 
-This portfolio documents my work for the HSBI Databases course,
-including SQL exercises, Python scripts, query results, and reflections.
+This portfolio contains reproducible SQL and Python exercises, measured
+results, design decisions, and reflections for the HSBI Databases course.
 
+## Portfolio status
 
-My partner are: 
-1. Michael Konadu Ampadu - [portfolio link](https://github.com/MichaelKonsduAmpadu/michael-sql.portfolio)
-2. Stephanie Crewe- [portfolio link](https://github.com/stephaniecrewe8-code/Database_Portfolio-S.Crewe)
-3. Natnael Fesseha- [portfolio link](https://github.com/nfesseha/Database-Portflio-Fesseha)
+| Course block | Status | Evidence |
+|---|---|---|
+| Module 1 — Introduction and Local-First Foundations | Evidence documented | [Module 1](Module01/README.md) |
+| Module 2 — Data Contracts and Legacy Schemas | Evidence documented | [Module 2](Module02/README.md) |
+| Module 3 — LLM-Assisted SQL and Query Profiling | Evidence documented | [Module 3](Module03/README.md) |
+| Module 4 — Data Integrity, Constraints, and Triggers | Evidence documented | [Module 4](Module04/README.md) |
+| Module 5 — Normalization and Denormalization | Evidence documented | [Module 5](Module05/README.md) |
+| Module 6a — The Analytical Engine | Evidence documented | [Module 6a](Module06a/README.md) |
+| Module 6b — Polyglot Persistence | Partially documented; server and peer-defence evidence remain outstanding | [Module 6b](Module06b/README.md) |
+| Modules 7–8 — Final Project | Not included in this portfolio yet | Final-project artifacts and discussion are not present. |
 
+“Evidence documented” means the portfolio links to the module work; it does
+not imply an instructor grade or assessment result.
 
+## How to review
 
-In my team for the final project, I also had the following members:
-1. Michael Konadu Ampadu - [portfolio link](https://github.com/MichaelKonsduAmpadu/michael-sql.portfolio)
-2. Stephanie Crewe - [portfolio link](https://github.com/stephaniecrewe8-code/Database_Portfolio-S.Crewe)
-3. Elijah Nekambi - [portfolio link](https://github.com/Nekambi/Portfolio-Nekambi/tree/main)
-4. Zinyu Ngangwa Barachie - [portfolio link](https://github.com/bzinyu-tech/DataBases-Portfolio_Zin)
-5. Moses Katende Mulumba - [portfolio link](https://github.com/katende-m/Portifolio-Database)
-6. Natnael Fesseha- [portfolio link](https://github.com/nfesseha/Database-Portflio-Fesseha)
+Start with a module README for its evidence map and reproduction commands.
+The [reflection index](Reflections/README.md) links to the learning reflections.
+Module 6b's [decision record](Module06b/decision-record.md) and
+[screenshots](Module06b/README.md#screenshot-evidence) document the current
+engine comparison and identify the remaining tests.
 
-The team final-project repository link will be added when it is available.
+## Collaboration
 
-My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
+Pod partners:
 
-The [course syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
-is maintained in the official course workbook.
+- [Michael Konadu Ampadu](https://github.com/MichaelKonsduAmpadu/michael-sql.portfolio)
+- [Stephanie Crewe](https://github.com/stephaniecrewe8-code/Database_Portfolio-S.Crewe)
+- [Natnael Fesseha](https://github.com/nfesseha/Database-Portflio-Fesseha)
 
+Additional final-project teammates:
 
+- [Elijah Nekambi](https://github.com/Nekambi/Portfolio-Nekambi/tree/main)
+- [Zinyu Ngangwa Barachie](https://github.com/bzinyu-tech/DataBases-Portfolio_Zin)
+- [Moses Katende Mulumba](https://github.com/katende-m/Portifolio-Database)
 
+The shared final-project repository is not linked here yet.
 
 ## Course resources
 
 - [Course workbook](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d)
-- [My GitHub profile](https://github.com/John-Dadzie)
-
-## Modules
-
-- [Module 1 — Introduction & Local-First Foundations](Module01/README.md)
-- [Module 2 — Data Contracts & Reading Legacy Schemas](Module02/README.md)
-- [Module 3 — LLM-Assisted SQL & Query Profiling](Module03/README.md)
-- [Module 4 — Data Integrity, Constraints & Edge Triggers](Module04/README.md)
-- [Module 5 — Normalization vs. Denormalization](Module05/README.md)
-- [Module 6a — The Analytical Engine](Module06a/README.md)
-- [Module 6b — Polyglot Persistence](Module06b/README.md)
-
-## Current progress
-
-- Portfolio evidence is organized for Modules 1–6b; each module README links
-  to its exercises, results, and reflection where applicable.
-- The instructor collaborator setting has been confirmed by the author.
-- Module 6b includes screenshot evidence of successful PostgreSQL queries and
-  a sequential update. The two-writer test, server-stop observation, and live
-  peer defence remain outstanding and are not claimed as completed.
-- Final-project studio and final-project deliverables are not included yet.
-
-## Collaboration
-
-Pod-member links and collaboration notes are recorded in
-[Module 1](Module01/README.md#collaboration-and-ai-use). Contributions and
-sources are acknowledged in the relevant module evidence.
-
-## Reflections
-
-My reflections describe what I learned, what I found difficult, and how I
-verified AI-assisted work. See the [reflections index](Reflections/README.md).
+- [Course syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
+- [Author's GitHub profile](https://github.com/John-Dadzie)

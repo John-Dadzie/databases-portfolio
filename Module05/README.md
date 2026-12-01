@@ -1,5 +1,7 @@
 # Module 5 — Normalization vs. denormalization
 
+[← Portfolio](../README.md)
+
 Author: John Dadzie
 
 ## Evidence map

@@ -1,11 +1,18 @@
-Here are all the reflections — one per teaching block or session, as your syllabus specifies.
-Make sure you plan some time on the day of the session
-to remember interesting points of the session.
+# Module Reflections
 
-They will be named `ref01.md` to `refNN.md`.
+These reflections record key takeaways, challenges, verification steps, and
+decisions for the course blocks represented in this portfolio. Module 6 was
+split into two reflections to match its two portfolio modules.
 
-Use the [reflection template](TEMPLATE.md): copy it to a new `refNN.md`
-and answer the prompts there. The template includes the **AI-verification** question.
+| Course block | Reflection |
+|---|---|
+| Module 1 — Introduction and Local-First Foundations | [ref01.md](ref01.md) |
+| Module 2 — Data Contracts and Legacy Schemas | [ref02.md](ref02.md) |
+| Module 3 — LLM-Assisted SQL and Query Profiling | [ref03.md](ref03.md) |
+| Module 4 — Data Integrity, Constraints, and Triggers | [ref04.md](ref04.md) |
+| Module 5 — Normalization and Denormalization | [ref05.md](ref05.md) |
+| Module 6a — The Analytical Engine | [ref06a.md](ref06a.md) |
+| Module 6b — Polyglot Persistence | [ref06b.md](ref06b.md) |
 
-`ref02.md` spells the prompts out as a worked example; the other reflection files
-can simply link back to the template and contain your answers.
+Use the [reflection template](TEMPLATE.md) for future course blocks. The
+[Module 2 reflection](ref02.md) is the worked example.

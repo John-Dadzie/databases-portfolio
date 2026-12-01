@@ -2,6 +2,8 @@
 
 Author: John Dadzie
 
+[← Portfolio](../README.md)
+
 [← Portfolio](../README.md) |
 [Official Module 3](../professor%20modules/modules/03-llm-assisted-sql-and-query-profiling.md)
 

@@ -1,4 +1,4 @@
-# Reflection nn [template - replce nn with running reflection number and remove this note]
+# Reflection NN
 
 > Copy this file to `ref01.md`, `ref02.md`, … and replace each `[short description here]`
 > with your answer. Keep each section short — a few sentences is plenty.

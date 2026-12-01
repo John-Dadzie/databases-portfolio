@@ -1,5 +1,7 @@
 # Module 6a — The Analytical Engine
 
+[← Portfolio](../README.md)
+
 Author: John Dadzie
 
 The complete evidence is in [duckdb-notes.md](duckdb-notes.md) and [memo.md](memo.md).

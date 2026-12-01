@@ -1,1 +1,3 @@
-# Pictures for Module 1
+# Module 1 Screenshots
+
+- [SQL Island completion](sql-island-completed.png)

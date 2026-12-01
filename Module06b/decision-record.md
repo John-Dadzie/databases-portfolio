@@ -1,9 +1,10 @@
 # Engine decision record — Kortmann plant
 
-This decision uses measured evidence from Modules 4, 6a and 6b. Earlier written
-notes report a successful pgweb query, but no screenshot is committed and the
-two-tab lock test was not completed. The defence notes below are an
-evidence-based self-review, not a claimed peer conversation.
+This decision uses measured evidence from Modules 4, 6a and 6b. The screenshots
+in [evidence/](evidence/) confirm successful browser-based PostgreSQL queries,
+a two-row result, and a sequential update to `parts_produced = 3`. They do not
+demonstrate concurrent writers or a server-stop failure. The defence notes
+below are an evidence-based self-review, not a claimed peer conversation.
 
 | Workload | Engine | Why | Evidence | Cost accepted | Stale-copy treatment |
 |---|---|---|---|---|---|
@@ -11,7 +12,7 @@ evidence-based self-review, not a claimed peer conversation.
 | Month-end report over two years | DuckDB over Parquet | Columnar analytical execution is better suited to large historical scans than the operational store. | Module 6a: DuckDB was 115.6x faster for the dashboard aggregate and 32.0x faster for the monthly query; Parquet checksum matched SQLite. | The analytical copy needs a refresh and verification step. | Show the last successful refresh time and mark the report stale if row count or checksum validation fails. |
 | Vendor metadata that gains fields | SQLite JSON | Vendor-specific fields can evolve without a table migration while remaining queryable beside relational data. | `json_valid` rejected invalid JSON; matching `json_extract` used `SEARCH ... USING INDEX`, while `->>` initially produced `SCAN`. | JSON has weaker column-level typing and indexes must match the query expression. | Keep the SQLite JSON as the source of truth and rebuild any derived copy from it. |
 | Dashboard session state | SQLite | SQLite was much faster for bulk writes in the measured run and supports cross-session SQL filtering. | Fresh 50,000-entry run: Shelve 161.027 s set/0.559 s get; SQLite 0.158 s set/4.163 s get; cross-session count 12,500. | The point-read loop was slower than Shelve in this run and the schema is more involved. | Expire sessions according to policy and recreate them; session state is not the durable business source. |
-| Concurrent network clients | PostgreSQL | A shared server is the appropriate boundary when multiple network clients must coordinate writes. | Earlier written notes report a pgweb connection, query, and successful `INSERT ... ON CONFLICT`; no screenshot or two-tab lock result is committed. | Network availability, credentials, server administration and retry handling. | Reconnect/retry deliberately and surface server unavailability to the application. |
+| Concurrent network clients | PostgreSQL | A shared server is the appropriate boundary when multiple network clients must coordinate writes. | Screenshots show successful pgweb queries and a sequential update; concurrent-writer behavior remains untested. | Network availability, credentials, server administration and retry handling. | Reconnect/retry deliberately and surface server unavailability to the application. |
 
 ## One-engine constraint
 
@@ -33,7 +34,7 @@ analytical advantage of DuckDB over the Parquet copy would be lost.
 - [x] JSON output and both expression-index plans recorded.
 - [x] Four key-value timings and the SQLite-only query recorded.
 - [x] Module 4 ingest and Module 6a analytical evidence linked to the decisions.
-- [x] Successful PostgreSQL connection and query recorded.
+- [x] Successful PostgreSQL connection, query, and sequential update supported by screenshots in [evidence/](evidence/).
 - [ ] Run and record the two-tab second-writer transaction test.
 - [ ] Record the three server observations, including an observed server-stop failure.
 - [ ] Complete and record a live peer defence, including whether the decision changed.

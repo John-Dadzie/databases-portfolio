@@ -34,12 +34,14 @@ discussion was held, so this is my own review rather than peer feedback.
 
 I reran both Module 6b scripts, checked the SQLite version and JSON results,
 read the `EXPLAIN QUERY PLAN` outputs, confirmed invalid JSON was rejected,
-and recorded the four key-value timings. Earlier notes report a successful
-pgweb query, but I do not have committed screenshot evidence for it. The
-two-writer test could not be completed because the portal was closed; I have
-not inferred its outcome. I compared the local engine choices with the
-measured Module 6a plans and timings instead of accepting a generic "use the
-fastest database" recommendation.
+and recorded the four key-value timings. I added the November 19 pgweb
+screenshots to [Module06b/evidence](../Module06b/evidence/); they show a
+successful query and sequential update, but do not prove concurrent writes.
+The two-writer test could not be completed because the portal was closed, and
+the November 28 review marks it not run. I have not inferred its outcome. I
+compared the local engine choices with the measured Module 6a plans and
+timings instead of accepting a generic "use the fastest database"
+recommendation.
 
 ## Help and extra work
 

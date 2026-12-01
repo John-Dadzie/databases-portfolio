@@ -13,6 +13,7 @@ PostgreSQL server. It also turns the measured results into an engine decision.
 | Shelve versus SQLite timings | [kv_compare.py](kv_compare.py) |
 | ACID, BASE, and CAP definitions | [concepts.md](concepts.md) |
 | Bench notes and PostgreSQL observations | [engine-notes.md](engine-notes.md) |
+| Captured JSON and PostgreSQL results | Screenshots below |
 | PostgreSQL server setup and security | [POSTGRESQL-SERVER.md](POSTGRESQL-SERVER.md) |
 | Server concurrency exercise | [server-bench.sql](server-bench.sql) |
 | Final one-page workload decision | [decision-record.md](decision-record.md) |
@@ -37,15 +38,28 @@ numbers.
 Open [POSTGRESQL-SERVER.md](POSTGRESQL-SERVER.md), follow the instructor-provided
 connection details, and run [server-bench.sql](server-bench.sql) in pgweb.
 Never place Basic Auth credentials or database passwords in the repository.
-Complete the three server observations and the second-writer transaction test
-before filling in the engine decision.
+The November 19 screenshots in [evidence/](evidence/) show the browser SQL
+session, a two-row result, and `machine_id = 1` with `parts_produced = 3`.
+They establish successful server queries and an update, not concurrent
+transaction behavior.
+
+### Screenshot evidence
+
+| Screenshot | What it supports |
+|---|---|
+| [JSON benchmark output](evidence/json-bench-output.png) | JSON path extraction, `json_each`, and the `SEARCH` versus `SCAN` query plans. |
+| [Initial PostgreSQL table](evidence/pgweb-machine-before.png) | Browser-based access and the initial `machine` row. |
+| [PostgreSQL insert result](evidence/pgweb-machine-insert.png) | The second row was inserted; the result shows both machines. |
+| [Update query attempt](evidence/pgweb-update-attempt.png) | The SQL entered for the sequential counter update. |
+| [Incomplete query error](evidence/pgweb-query-error.png) | PostgreSQL rejected an incomplete `SELECT *` statement. |
+| [PostgreSQL table result](evidence/pgweb-machine-results.png) | Both rows are present; machine 1 shows `parts_produced = 3`. |
+| [Filtered PostgreSQL result](evidence/pgweb-machine-verified.png) | A follow-up query confirms machine 1 has `parts_produced = 3`. |
 
 ## Outstanding evidence
 
-Earlier written notes report a successful connection and query, but the
-second-writer test, an observed server-stop failure, and a live peer defence
-are not evidenced here.
-The author reported that the portal was closed before the two-writer test could
-be completed. Record those outcomes in [engine-notes.md](engine-notes.md) after
-they have actually been observed; do not add credentials or infer outcomes
-from the SQL.
+The two-writer transaction test, an observed server-stop failure, and a live
+peer defence remain outstanding. The November 28 review screenshots also show
+the server test as “not run” and the peer defence as “not held”; they are not
+completion evidence. Record any future outcomes in [engine-notes.md](engine-notes.md)
+only after they have actually been observed. Do not add credentials or infer
+concurrency behavior from the sequential SQL screenshots.

@@ -51,9 +51,9 @@ is maintained in the official course workbook.
 - Portfolio evidence is organized for Modules 1–6b; each module README links
   to its exercises, results, and reflection where applicable.
 - The instructor collaborator setting has been confirmed by the author.
-- Module 6b still needs the two-writer PostgreSQL observation and the live
-  peer-defence evidence. The portfolio records these as outstanding rather
-  than claiming they happened.
+- Module 6b includes screenshot evidence of successful PostgreSQL queries and
+  a sequential update. The two-writer test, server-stop observation, and live
+  peer defence remain outstanding and are not claimed as completed.
 - Final-project studio and final-project deliverables are not included yet.
 
 ## Collaboration

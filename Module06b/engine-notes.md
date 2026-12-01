@@ -67,29 +67,37 @@ get/set-only store.
 
 ## Bench 3 — PostgreSQL server
 
-Earlier written notes report that the HSBI pgweb connection to the `pod17`
-database succeeded. The `machine` table was queried through the browser
-interface, and the PostgreSQL `INSERT ... ON CONFLICT ... DO UPDATE`
-statement reportedly ran successfully.
-
-The recorded result showed two rows:
+The November 19 pgweb screenshots are preserved in [evidence/](evidence/).
+They show the browser connection and `machine` table, an insert that leaves
+two rows, and a later update/query result:
 
 ```text
 machine_id=2, site=bielefeld, parts_produced=0
 machine_id=1, parts_produced=3
 ```
 
-A follow-up query for `machine_id = 1` reportedly returned `parts_produced = 3`.
-No screenshot is committed with this module, and the written record contains
-no two-tab conflicting-update result. The second-writer behavior therefore
-remains unverified.
+The final screenshot separately selects `machine_id` and `parts_produced` for
+row 1 and confirms the value `3`. One earlier query attempt failed with
+`SELECT * with no tables specified`; a later complete query shows the result.
+These screenshots demonstrate successful browser-based PostgreSQL queries and
+a sequential update. They do **not** show `INSERT ... ON CONFLICT`, two
+simultaneous writers, or a transaction held open in another tab.
 
-Visible operational details: access used a browser-based pgweb client,
-through the HSBI host, against the assigned `pod17` database. Credentials are
-not recorded.
+The November 28 evidence-review screenshots mark the server test “not run” and
+the peer defence “not held”. The portal was reported closed before the
+two-writer test could be completed. Credentials are not recorded.
 
 Never record passwords, tokens, credential screenshots, or private host details.
 Do not describe a server failure unless it was actually tested.
+
+### What the screenshots establish
+
+- **Easier:** the database could be queried and updated through a browser SQL
+  interface without a local PostgreSQL client.
+- **Harder:** one attempted query was incomplete and PostgreSQL rejected it;
+  the later screenshot shows a complete query and its result.
+- **Server-specific failure mode:** not observed. The server-stop test remains
+  outstanding, so no availability outcome is claimed.
 
 ### Server test still to complete
 

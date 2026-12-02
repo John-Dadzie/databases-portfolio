@@ -8,9 +8,9 @@ operational SQLite database. The correct choice depends on the workload.
 ## What was good?
 
 The two-million-row comparison made the difference measurable: DuckDB was
-about 146 times faster for the dashboard aggregate on this run. The point-write
-test was equally useful because it showed the reversal instead of presenting
-DuckDB as universally better.
+115.6 times faster for the dashboard aggregate in the recorded benchmark. The
+point-write test was equally useful because it showed the reversal instead of
+presenting DuckDB as universally better.
 
 ## What was difficult?
 

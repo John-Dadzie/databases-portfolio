@@ -29,7 +29,10 @@ GROUP BY c.city
 ORDER BY revenue DESC;
 ```
 
-I verified the distinct count, half-open date range, revenue expression, joins, and four-city output by running it against [warehouse.db](warehouse.db). The predicted outer operation was a scan of `order_line`; the actual plan confirmed it.
+I verified the distinct count, half-open date range, revenue expression, joins,
+and four-city output by running it against the locally generated warehouse
+created by [setup.sql](setup.sql). The predicted outer operation was a scan of
+`order_line`; the actual plan confirmed it.
 
 ## Task A — plan safari
 

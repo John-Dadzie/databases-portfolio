@@ -2,10 +2,21 @@
 
 Author: John Dadzie
 
-[← Portfolio](../README.md)
+[← Portfolio](../README.md) |
+[Official Module 6b](../professor%20modules/modules/06b-polyglot-persistence.md)
+
+## Portfolio overview
 
 This module compares SQLite JSON storage, local key-value state, and a shared
-PostgreSQL server. It also turns the measured results into an engine decision.
+PostgreSQL server, then uses measured workload needs to make engine choices.
+The evidence supports SQLite for JSON and mixed session-state operations in
+the tested workload, and DuckDB over Parquet for large historical aggregates
+(see [Module 6a](../Module06a/README.md)). PostgreSQL is the appropriate
+candidate when clients must coordinate over a network, but the available
+screenshots show successful queries and a sequential update only; they do not
+prove concurrent-writer behavior. The [decision record](decision-record.md)
+states those limits and the tests still outstanding. See
+[Reflection 06b](../Reflections/ref06b.md) for the personal review.
 
 ## Evidence map
 

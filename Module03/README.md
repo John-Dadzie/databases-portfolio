@@ -2,10 +2,20 @@
 
 Author: John Dadzie
 
-[← Portfolio](../README.md)
-
 [← Portfolio](../README.md) |
 [Official Module 3](../professor%20modules/modules/03-llm-assisted-sql-and-query-profiling.md)
+
+## Portfolio overview
+
+This module used a reproducible SQLite warehouse to test AI-generated SQL,
+read query plans, compare indexes, and demonstrate why bound parameters matter.
+The dashboard query was checked for its date boundary, distinct-customer
+count, joins, results, and execution plan. The index benchmark preserved a
+useful negative result: the tested indexes did not improve the full-dashboard
+plan, although the date index helped a single-day lookup. The injection drill
+showed that a concatenated payload changed the query while the parameterized
+version treated it as data. See [Reflection 03](../Reflections/ref03.md) for
+the learning takeaways.
 
 ## Submission evidence
 

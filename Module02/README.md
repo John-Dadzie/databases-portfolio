@@ -5,6 +5,16 @@ Author: John Dadzie
 [← Portfolio](../README.md) |
 [Official Module 2](../professor%20modules/modules/02-data-contracts-and-legacy-schemas.md)
 
+## Portfolio overview
+
+I treated the legacy database as evidence rather than silently correcting it.
+The audit reconstructs its entities and relationships, then uses queries to
+demonstrate defects including an orphan job, duplicate part number,
+non-numeric prices, an invalid date, and parts stored as a comma-separated
+list. I used those findings to build a corrected four-table contract with
+keys, foreign keys, and application-level validation. The result connects
+each observed data problem to a design rule that can prevent it.
+
 ## What I learned
 
 This module taught me how to understand a database that has no reliable

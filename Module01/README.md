@@ -5,10 +5,15 @@ Author: John Dadzie
 [← Portfolio](../README.md) |
 [Official Module 1](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/01-introduction-and-local-first.md)
 
-## Exploration plan
+## Portfolio overview
 
-Explore how SQLite stores machine telemetry locally, query it from
-Python, and verify AI-generated SQL using results and query plans.
+This module established a reproducible, local-first database workflow. I
+generated and queried 172,800 machine telemetry readings with SQLite and
+Python, then checked an AI-assisted query against its results and query plan.
+The measurements support SQLite for the documented single-machine,
+two-reader workload; shared network access or concurrent writers would be
+reasons to consider a client/server database. The work and next steps are
+documented below and in [Reflection 01](../Reflections/ref01.md).
 
 ## Learning Goals
 

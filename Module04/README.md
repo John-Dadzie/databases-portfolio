@@ -2,7 +2,22 @@
 
 Author: John Dadzie
 
-[← Portfolio](../README.md)
+[← Portfolio](../README.md) |
+[Official Module 4](../professor%20modules/modules/04-integrity-constraints-and-triggers.md)
+
+## Portfolio overview
+
+I built a constrained SQLite schema and exercised it with invalid and valid
+data to see which rules the database enforces. The tests cover type and range
+checks, required values, uniqueness, foreign keys, a generated value, and
+replay-safe UPSERT ingestion. I also measured the added cost of an alarm
+trigger and tested read-only access. A key lesson is that integrity features
+are complementary: for example, SQLite foreign-key enforcement must be
+enabled on each connection. The detailed results are in
+[integrity-notes.md](integrity-notes.md), with the learning reflection in
+[Reflections/ref04.md](../Reflections/ref04.md).
+
+## Evidence map
 
 | Requirement | Evidence |
 |---|---|

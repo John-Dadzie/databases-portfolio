@@ -58,6 +58,8 @@ I completed SQL Island.
 
 ![SQL Island completion screen](pictures/sql-island-completed.png)
 
+[Certificate of completion](certificate-sql-island.pdf)
+
 ## AI assistance
 
 I used AI when I need it.
